@@ -79,7 +79,7 @@ function renderTranscript(source: string): string {
     const body = source.slice(turn.index + match.length, turns[i + 1]?.index);
     const isAuthor = role === "OP";
     return `<li class="turn ${isAuthor ? "turn-author" : "turn-app"}">
-      <details open>
+      <details${isAuthor ? " open" : ""}>
         <summary>
           <strong>${escapeHtml(handle)}</strong>
           <span>${isAuthor ? "Author" : "AI"}</span>
