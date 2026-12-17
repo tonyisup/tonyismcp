@@ -200,3 +200,67 @@
   color: var(--signal);
   margin-right: 0.5rem;
 }
+
+/* Keep long transcript replies on the essay's reading column. */
+.essay-body .transcript {
+  margin-block: 2rem;
+  overflow-wrap: anywhere;
+}
+.transcript .turn {
+  margin-block: 1.5rem;
+  padding: 0.875rem 1rem;
+  border-left: 2px solid var(--border);
+}
+.transcript .turn-author {
+  background: var(--panel);
+  border-color: var(--signal);
+}
+.transcript summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.625rem;
+  cursor: pointer;
+  list-style: none;
+  font: 0.75rem/1.6 var(--font-jetbrains-mono), ui-monospace, monospace;
+  color: var(--dim);
+}
+.transcript summary::-webkit-details-marker {
+  display: none;
+}
+.transcript summary::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(-45deg);
+}
+.transcript details[open] summary::before {
+  transform: translateY(-0.2rem) rotate(45deg);
+}
+.transcript summary strong {
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+.transcript .turn-author strong,
+.transcript summary:hover {
+  color: var(--signal);
+}
+.transcript .turn-time {
+  margin-left: auto;
+}
+.transcript .turn-body {
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+.transcript .turn-body p {
+  margin-bottom: 0.75em;
+}
+.transcript .turn-body h4 {
+  font: 600 1em/1.4 var(--font-plex-sans), system-ui, sans-serif;
+  margin-block: 1.4em 0.4em;
+}
+.transcript .turn-body > :last-child {
+  margin-bottom: 0;
+}
